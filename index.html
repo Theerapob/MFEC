@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL File Converter</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>
+                <div class="db-icon">🗄️</div>
+                SQL File Converter
+            </h1>
+            <p>แปลงและโหลดข้อมูลจากตารางต่างๆ อย่างง่ายดาย</p>
+        </header>
+
+        <!-- Upload, Settings, Data Types Section -->
+        <div class="main-grid">
+            <!-- Panel 1: Upload -->
+            <div class="panel">
+                <h2>
+                    <span class="panel-icon">📤</span>
+                    Upload File
+                </h2>
+                
+                <div class="upload-container">
+                    <div class="upload-box" onclick="document.getElementById('multiInput').click()">
+                        <div class="upload-icon">📁</div>
+                        <span class="upload-label">เลือกไฟล์</span>
+                    </div>
+                </div>
+
+                <input type="file" id="multiInput" accept=".csv,.xlsx,.sql" multiple>
+
+                <div id="fileInfo" class="file-info"></div>
+                <div id="uploadMessage" class="message"></div>
+            </div>
+
+            <!-- Panel 2: Data Type Mapping -->
+            <div class="panel">
+                <h2>
+                    <span class="panel-icon">📊</span>
+                    Data Type Mapping
+                </h2>
+                
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Column</th>
+                                <th>Type</th>
+                                <th>Override</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTypeTable">
+                            <tr>
+                                <td colspan="3" style="text-align: center; color: #999; padding: 20px;">
+                                    No file loaded
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <button class="btn-success" id="convertBtn" onclick="convertData()" disabled>
+                    🔄 Convert & Proceed
+                </button>
+                <div id="convertMessage" class="message"></div>
+            </div>
+        </div>
+
+        <!-- Download Section -->
+        <div class="download-section">
+            <h2>📥 ดาวน์โหลดข้อมูล</h2>
+
+            <div class="warning-banner">
+                <span>⚠️</span>
+                <span>อัปโหลดไฟล์เพื่อดูตารางและโหลดข้อมูล</span>
+            </div>
+
+            <!-- Bulk Download -->
+            <div id="bulkDownloadSection" style="display: none; margin-bottom: 30px;">
+                <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);">
+                    <h3 style="font-size: 1.1em; margin-bottom: 15px; color: #333;">
+                        🎁 โหลดไฟล์รวมทั้งหมด
+                    </h3>
+                    <p style="color: #666; font-size: 0.95em; margin-bottom: 15px;">
+                        โหลดตารางทั้งหมดที่แปลงแล้วในไฟล์เดียว:
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <button class="btn-download csv" onclick="downloadAllCSV()" style="width: 100%; background: #4CAF50; padding: 15px;">
+                            📥 โหลดทั้งหมด (CSV)
+                        </button>
+                        <button class="btn-download excel" onclick="downloadAllExcel()" style="width: 100%; background: #2196f3; padding: 15px;">
+                            📊 โหลดทั้งหมด (Excel)
+                        </button>
+                    </div>
+                    <hr style="margin: 20px 0; border: none; border-top: 1px solid #eee;">
+                </div>
+            </div>
+
+            <!-- Individual Tables -->
+            <div style="margin-bottom: 20px;">
+                <h3 style="font-size: 1.1em; margin-bottom: 15px; color: #333;">
+                    📋 โหลดแต่ละตาราง
+                </h3>
+                <div id="tablesContainer" class="tables-grid">
+                    <div class="empty-state">
+                        <div class="empty-icon">📁</div>
+                        <div>โปรดโหลดไฟล์ CSV, Excel หรือ SQL ก่อน</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
